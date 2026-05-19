@@ -11,6 +11,10 @@ spring:
                 allowed-origins:
                   - "http://localhost:3000"
                   - "http://127.0.0.1:3000"
+                  - "http://vetautet.app"
+                  - "http://www.vetautet.app"
+                  - "https://vetautet.app"
+                  - "https://www.vetautet.app"
                 allowed-methods:
                   - GET
                   - POST
@@ -28,7 +32,7 @@ spring:
             - id: user-auth-service
               uri: http://user-service:8081
               predicates:
-                - Path=/api/users/login,/api/users/register,/api/users/logout
+                - Path=/api/users/login,/api/users/register,/api/users/logout,/api/users/refresh,/api/users/forgot-password,/api/users/reset-password
               filters:
                 - StripPrefix=2
                 - PrefixPath=/v1

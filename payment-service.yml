@@ -15,12 +15,14 @@ server:
   port: ${SERVER_PORT:8084}
 
 app:
+  internal:
+    api-key: ${APP_INTERNAL_API_KEY:vetau-internal-key}
   client:
-    payment-result-url: ${PAYMENT_CLIENT_RESULT_URL:http://localhost:3000/payment-result}
+    payment-result-url: ${PAYMENT_CLIENT_RESULT_URL:https://vetautet.app/payment-result}
 
 vnpay:
   pay-url: ${VNPAY_PAY_URL:https://sandbox.vnpayment.vn/paymentv2/vpcpay.html}
-  return-url: ${VNPAY_RETURN_URL:/api/payments/vnpay/callback}
-  tmn-code: ${VNPAY_TMN_CODE:}
-  hash-secret: ${VNPAY_HASH_SECRET:}
+  return-url: ${VNPAY_RETURN_URL:https://api.vetautet.app/api/payments/vnpay/callback}
+  tmn-code: ${VNPAY_TMN_CODE:ASZ3R2I3}
+  hash-secret: ${VNPAY_HASH_SECRET:69GLTLV9HI0UI11OT6HK7OVV3LKN6CCS}
   api-url: ${VNPAY_API_URL:https://sandbox.vnpayment.vn/merchant_webapi/api/transaction}
